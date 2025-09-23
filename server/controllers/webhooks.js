@@ -3,7 +3,7 @@ import Transaction from "../models/Transaction.js";
 import User from "../models/User.js";
 
  export const stripeWebhooks = async (request, response) => {
-    const stripe = new Stripe(process.env.STRIPE_WEBHOOK_SECRET)
+    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
     const sig = request.headers["stripe-signature"]
 
     let event;
@@ -37,8 +37,6 @@ import User from "../models/User.js";
                 }else{
                     return response.json({received: true, message: "Ignored event: Invalid app"})
                 }
-           
-                
                 break;
          }
             default:

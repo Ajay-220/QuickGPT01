@@ -23,7 +23,7 @@ const plans = [
         credits: 1000,
         features: ['1000 text generations', '500 image generations', '24/7 VIP support', 'Access to premium models', 'Dedicated account manager']
     }
-];
+]
 
 //API Controller for getting all plans
 
@@ -41,9 +41,9 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
 export const purchaseplan = async(req, res) =>{
 
     try {
-       const {planId} = req.body 
+       const { planId } = req.body 
        const userId = req.user._id
-       const plan = plans.find(plan =>plan._id ===planId)
+       const plan = plans.find(plan =>plan._id === planId)
 
        if(!plan){
         return res.json({success: false, message: "Invalid plan"})
